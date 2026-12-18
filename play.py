@@ -286,8 +286,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           goToStep(currentStep + 1, true);
           scheduleNextTick(260);
         } else {
-          isPlaying = false;
-          updatePlayButton();
+          // Stage cleared: auto-advance to next passed level if available
+          const nextIdx = currentLevelIdx + 1;
+          if (nextIdx < LEVELS.length && LEVELS[nextIdx].passed) {
+            playTimer = setTimeout(function () {
+              if (isPlaying) selectLevel(nextIdx);
+            }, 850);
+          } else {
+            isPlaying = false;
+            updatePlayButton();
+          }
         }
       }, delay);
     }
