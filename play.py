@@ -286,9 +286,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           goToStep(currentStep + 1, true);
           scheduleNextTick(260);
         } else {
-          // Stage cleared: auto-advance to next passed level if available
+          // Stage cleared: auto-advance to next level (stops on the first failed stage)
           const nextIdx = currentLevelIdx + 1;
-          if (nextIdx < LEVELS.length && LEVELS[nextIdx].passed) {
+          if (nextIdx < LEVELS.length) {
             playTimer = setTimeout(function () {
               if (isPlaying) selectLevel(nextIdx);
             }, 850);
