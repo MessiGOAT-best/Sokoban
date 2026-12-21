@@ -1,21 +1,21 @@
-"""창고지기(Sokoban) 5단계 퍼즐 맵 정의.
+"""Sokoban puzzle maps (5 levels), used by grader.py. index.html has its own copy.
 
-기호 안내:
-  # : 벽 (Wall)
-  @ : 플레이어 (Player)
-  + : 목표 지점 위의 플레이어 (Player on Goal)
-  $ : 상자 (Box)
-  * : 목표 지점 위의 상자 (Box on Goal)
-  . : 목표 지점 (Goal)
-    : 빈 바닥 (Floor)
+Symbols:
+  # : Wall
+  @ : Player
+  + : Player on goal
+  $ : Box
+  * : Box on goal
+  . : Goal
+    : Floor
 
-주의: 실습 규칙상 이 파일(levels.py)은 수정하지 않습니다.
+Note: the workshop rules say not to change the maps in this file.
 """
 
 LEVELS = [
     {
         "id": 1,
-        "name": "Level 1 - 직선 밀기",
+        "name": "Level 1 - Straight Push",
         "map": [
             "#######",
             "#@ $ .#",
@@ -24,7 +24,7 @@ LEVELS = [
     },
     {
         "id": 2,
-        "name": "Level 2 - 코너 돌기",
+        "name": "Level 2 - Around the Corner",
         "map": [
             "######",
             "#@   #",
@@ -35,7 +35,7 @@ LEVELS = [
     },
     {
         "id": 3,
-        "name": "Level 3 - 상자 두 개 우회",
+        "name": "Level 3 - Two-Box Detour",
         "map": [
             "########",
             "#   .  #",
@@ -48,7 +48,7 @@ LEVELS = [
     },
     {
         "id": 4,
-        "name": "Level 4 - 좁은 창고 정리",
+        "name": "Level 4 - Tight Warehouse",
         "map": [
             "########",
             "# .  . #",
@@ -62,7 +62,7 @@ LEVELS = [
     },
     {
         "id": 5,
-        "name": "Level 5 - 세 상자와 모서리 함정",
+        "name": "Level 5 - Three Boxes and Corner Traps",
         "map": [
             "#########",
             "#  . .  #",

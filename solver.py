@@ -1,8 +1,8 @@
-"""창고지기(Sokoban) 초기 풀이기 (스타터 버전).
+"""Sokoban solver (used only by grader.py; the game never calls it).
 
-이 파일을 개선해서 5개 스테이지 모두 통과(100점)하는 것이 목표입니다.
-초기 버전은 탐색 한도가 매우 낮고, 데드락(막다른 길) 검사도 없어
-Level 1~2만 통과(40점)합니다.
+Breadth-first search over (player position, box positions), so solutions use the
+fewest possible moves. Squares from which a box can never reach a goal are
+computed up front and pruned.
 """
 
 from __future__ import annotations
@@ -44,15 +44,39 @@ def parse_map(grid: Iterable[str]):
     return walls, frozenset(goals), frozenset(boxes), player
 
 
-def solve(grid: Iterable[str], max_states: int = 80) -> Optional[str]:
-    """주어진 맵의 이동 경로('U', 'D', 'L', 'R' 문자열)를 반환합니다.
+def find_live_squares(walls, goals):
+    """Return the squares from which a box can be pushed to some goal.
 
-    풀지 못하면 None을 반환합니다.
+    Found by pulling a box backwards from each goal, ignoring other boxes.
+    Any floor square not in the result is a deadlock.
+    """
+    max_r = max((r for r, _ in walls), default=0)
+    max_c = max((c for _, c in walls), default=0)
+
+    def is_floor(r, c):
+        return 0 <= r <= max_r and 0 <= c <= max_c and (r, c) not in walls
+
+    live = set(goals)
+    queue = deque(goals)
+    while queue:
+        r, c = queue.popleft()
+        for _, dr, dc in DIRS:
+            prev = (r - dr, c - dc)
+            # To push a box from prev to (r, c), the player must stand behind prev.
+            if prev not in live and is_floor(*prev) and is_floor(r - 2 * dr, c - 2 * dc):
+                live.add(prev)
+                queue.append(prev)
+    return live
+
+
+def solve(grid: Iterable[str], max_states: int = 1_000_000) -> Optional[str]:
+    """Return a solution as a string of U/D/L/R moves, or None if none is found.
     """
     walls, goals, boxes, player = parse_map(grid)
     if player is None:
         return None
 
+    live = find_live_squares(walls, goals)
     start = (player, boxes)
     queue = deque([(player, boxes, "")])
     visited = {start}
@@ -72,7 +96,7 @@ def solve(grid: Iterable[str], max_states: int = 80) -> Optional[str]:
 
             if (nr, nc) in cur_boxes:
                 br, bc = nr + dr, nc + dc
-                if (br, bc) in walls or (br, bc) in cur_boxes:
+                if (br, bc) not in live or (br, bc) in cur_boxes:
                     continue
                 next_boxes = (cur_boxes - {(nr, nc)}) | {(br, bc)}
             else:

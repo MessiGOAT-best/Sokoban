@@ -1,15 +1,16 @@
-# 창고지기(Sokoban) 풀이기 진행 기록 (PROGRESS.md)
+# Sokoban Solver Progress Log
 
-> 이 파일은 **8강 CLAUDE.md 규칙**과 **6강 컨텍스트 관리(`/clear` 후 이어가기)** 실습의 핵심 기준 문서입니다.
-> 풀이기를 수정할 때마다 `python grader.py` 실행 결과를 아래 표에 누적 기록합니다.
+> This is the reference document for the **Lesson 8 (CLAUDE.md rules)** and **Lesson 6 (context management: continuing after `/clear`)** exercises.
+> After each solver change, add the result of `python grader.py` to the table below.
 
-## 점수 기록표
+## Scores
 
-| 회차 | 작업 내용 | 통과 스테이지 | 점수 | 누적 이동 수 | 비고 |
+| Round | Change | Levels passed | Score | Total moves | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 0회차 | 초기 스타터 코드 (`max_states=80`) | 2 / 5 (Lv 1~2) | 40점 | 9수 | 실습 시작 기준점 |
+| 0 | Starter code (`max_states=80`) | 2 / 5 (Lv 1-2) | 40 | 9 | Workshop baseline |
+| 1 | Higher search limit (`max_states=1_000_000`) + dead-square pruning | 5 / 5 (Lv 1-5) | 100 | 123 | BFS, fewest-move solutions |
 
-## 다음 목표
-- [ ] **Part 1 (8강 CLAUDE.md)**: Level 3 이상 통과 (60점 이상) + 규칙 자동 준수 확인
-- [ ] **Part 2 (6강 컨텍스트 관리)**: Level 4~5 통과 (100점 달성) + 데드락 가지치기/성능 개선
-- [ ] **Part 3 (7강 코드 리뷰)**: `/diff` → `/clear` → `/code-review` → 3칸 분류 및 안전 리팩토링
+## Next goals
+- [ ] **Part 1 (Lesson 8, CLAUDE.md)**: pass Level 3 or higher (60+ points) + confirm rules are followed automatically
+- [ ] **Part 2 (Lesson 6, context management)**: pass Levels 4-5 (100 points) + deadlock pruning and performance
+- [ ] **Part 3 (Lesson 7, code review)**: `/diff` → `/clear` → `/code-review` → sort findings into three groups and refactor safely
