@@ -37,4 +37,3 @@ These are left over from the solver workshop. The game does not use them.
 
 - `solver.py`, `grader.py`, `levels.py`, `PROGRESS.md`: an automatic solver, its grader (`python3 grader.py`), its maps and its score log
 - `play.py`: a shortcut that opens `index.html`
-- `omok/`: a separate Gomoku AI workshop project
