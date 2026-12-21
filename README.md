@@ -6,7 +6,11 @@ A five-level puzzle game. Push every box onto a gold goal.
 
 ## Play
 
-Open `index.html` in a browser. No server, install or login is needed. It fits computers and phones, upright or sideways.
+**Play online: https://messigoat-best.github.io/Sokoban/**
+
+<img src="assets/qr.png" alt="QR code for the game" width="160">
+
+Scan the QR code with your phone, or open `index.html` locally in a browser. No server, install or login is needed. It fits computers and phones, upright or sideways.
 
 ## Rules
 
